@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NBSN — New Beat, Same Night. Stream the debut album now. Modern pop that turns heads and volumes up.">
+  <meta name="theme-color" content="#0a0a0f">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="music.album">
+  <meta property="og:title" content="NBSN — New Beat, Same Night">
+  <meta property="og:description" content="Debut album out now. Turn it all the way up.">
+  <meta property="og:image" content="https://example.com/assets/social-card.png">
+  <meta property="og:url" content="https://example.com">
+  <meta property="og:site_name" content="NBSN">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NBSN — New Beat, Same Night">
+  <meta name="twitter:description" content="Debut album out now. Turn it all the way up.">
+  <meta name="twitter:image" content="https://example.com/assets/social-card.png">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+
+  <title>NBSN — New Beat, Same Night</title>
+
+  <!-- Preconnect to Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Critical CSS -->
+  <style>
+    :root {
+      --bg-base: #0a0a0f;
+      --surface-glass: rgba(255, 255, 255, 0.05);
+      --gradient-start: #ff006e;
+      --gradient-end: #00f5ff;
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255, 255, 255, 0.7);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .animated-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 20% 50%, rgba(255, 0, 110, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 30%, rgba(0, 245, 255, 0.15) 0%, transparent 50%),
+        var(--bg-base);
+      animation: bgShift 45s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animated-bg {
+        animation: none;
+      }
+    }
+
+    @keyframes bgShift {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(5%, -5%) scale(1.05); }
+      66% { transform: translate(-5%, 5%) scale(1.02); }
+    }
+  </style>
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicGroup",
+    "name": "NBSN",
+    "genre": "Pop",
+    "album": {
+      "@type": "MusicAlbum",
+      "name": "New Beat, Same Night",
+      "albumProductionType": "StudioAlbum",
+      "track": [
+        { "@type": "MusicRecording", "position": 1, "name": "Feast", "url": "https://example.com/track-01" },
+        { "@type": "MusicRecording", "position": 2, "name": "Her side of the sky", "url": "https://example.com/track-02" },
+        { "@type": "MusicRecording", "position": 3, "name": "Hollow choirs", "url": "https://example.com/track-03" },
+        { "@type": "MusicRecording", "position": 4, "name": "Out of the cage", "url": "https://example.com/track-04" },
+        { "@type": "MusicRecording", "position": 5, "name": "Paper ghost", "url": "https://example.com/track-05" },
+        { "@type": "MusicRecording", "position": 6, "name": "Rising", "url": "https://example.com/track-06" },
+        { "@type": "MusicRecording", "position": 7, "name": "The shelf", "url": "https://example.com/track-07" },
+        { "@type": "MusicRecording", "position": 8, "name": "You pulled me from the storm", "url": "https://example.com/track-08" },
+        { "@type": "MusicRecording", "position": 9, "name": "Your shadow folds into my day", "url": "https://example.com/track-09" }
+      ]
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="animated-bg" aria-hidden="true"></div>
+
+  <main class="hero-container">
+    <header class="brand-header">
+      <img src="/assets/nbsn-logo.svg" alt="NBSN" class="logo" width="200" height="60">
+    </header>
+
+    <section class="hero-content">
+      <h1 class="headline">
+        <span class="headline-line">NBSN — New Beat,</span>
+        <span class="headline-line">Same Night.</span>
+      </h1>
+      <p class="subline">Debut album out now. Turn it all the way up.</p>
+
+      <div class="tracks-grid" id="tracksGrid">
+        <!-- Fallback for no-JS -->
+        <noscript>
+          <a href="https://example.com/track-01" class="track-tile" rel="noopener noreferrer">
+            <span class="track-num">01</span>
+            <span class="track-title">Feast</span>
+          </a>
+          <a href="https://example.com/track-02" class="track-tile" rel="noopener noreferrer">
+            <span class="track-num">02</span>
+            <span class="track-title">Her side of the sky</span>
+          </a>
+          <a href="https://example.com/track-03" class="track-tile" rel="noopener noreferrer">
+            <span class="track-num">03</span>
+            <span class="track-title">Hollow choirs</span>
+          </a>
+          <a href="https://example.com/track-04" class="track-tile" rel="noopener noreferrer">
+            <span class="track-num">04</span>
+            <span class="track-title">Out of the cage</span>
+          </a>
+          <a href="https://example.com/track-05" class="track-tile" rel="noopener noreferrer">
+            <span class="track-num">05</span>
+            <span class="track-title">Paper ghost</span>
+          </a>
+          <a href="https://example.com/track-06" class="track-tile" rel="noopener noreferrer">
+            <span class="track-num">06</span>
+            <span class="track-title">Rising</span>
+          </a>
+          <a href="https://example.com/track-07" class="track-tile" rel="noopener noreferrer">
+            <span class="track-num">07</span>
+            <span class="track-title">The shelf</span>
+          </a>
+          <a href="https://example.com/track-08" class="track-tile" rel="noopener noreferrer">
+            <span class="track-num">08</span>
+            <span class="track-title">You pulled me from the storm</span>
+          </a>
+          <a href="https://example.com/track-09" class="track-tile" rel="noopener noreferrer">
+            <span class="track-num">09</span>
+            <span class="track-title">Your shadow folds into my day</span>
+          </a>
+        </noscript>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

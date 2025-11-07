@@ -1,0 +1,17 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="faviconGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff006e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00f5ff;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background circle -->
+  <circle cx="256" cy="256" r="240" fill="#0a0a0f"/>
+
+  <!-- Stylized "N" monogram -->
+  <path d="M 160 180 L 160 332 L 200 332 L 200 240 L 280 332 L 320 332 L 320 180 L 280 180 L 280 272 L 200 180 Z" fill="url(#faviconGradient)" stroke="url(#faviconGradient)" stroke-width="4"/>
+
+  <!-- Accent dot -->
+  <circle cx="380" cy="200" r="12" fill="url(#faviconGradient)"/>
+</svg>
