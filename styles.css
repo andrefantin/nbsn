@@ -24,10 +24,6 @@
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
-
-  /* Typography */
-  --font-heading: 'Space Grotesk', sans-serif;
-  --font-body: 'Inter', sans-serif;
 }
 
 /* ==========================================
@@ -47,7 +43,7 @@ html {
 }
 
 body {
-  font-family: var(--font-body);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background: var(--bg-base);
   color: var(--text-primary);
   line-height: 1.6;
@@ -57,43 +53,88 @@ body {
 }
 
 /* ==========================================
-   ANIMATED BACKGROUND
+   ANIMATED BACKGROUND WITH ORBS
    ========================================== */
 .animated-bg {
   position: fixed;
   inset: 0;
   z-index: 0;
-  background:
-    radial-gradient(circle at 20% 50%, rgba(255, 0, 110, 0.15) 0%, transparent 50%),
-    radial-gradient(circle at 80% 30%, rgba(0, 245, 255, 0.15) 0%, transparent 50%),
-    var(--bg-base);
-  animation: bgShift 45s ease-in-out infinite;
+  background: var(--bg-base);
+  overflow: hidden;
 }
 
-@keyframes bgShift {
+.gradient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+  will-change: transform;
+}
+
+.orb-1 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--gradient-start), transparent 70%);
+  top: -10%;
+  left: -10%;
+  animation: orbFloat1 45s ease-in-out infinite;
+}
+
+.orb-2 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, var(--gradient-end), transparent 70%);
+  bottom: -5%;
+  right: -5%;
+  animation: orbFloat2 50s ease-in-out infinite;
+}
+
+.orb-3 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #bd3a9e, transparent 70%);
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: orbFloat3 55s ease-in-out infinite;
+}
+
+@keyframes orbFloat1 {
   0%, 100% {
-    background:
-      radial-gradient(circle at 20% 50%, rgba(255, 0, 110, 0.15) 0%, transparent 50%),
-      radial-gradient(circle at 80% 30%, rgba(0, 245, 255, 0.15) 0%, transparent 50%),
-      var(--bg-base);
+    transform: translate(0, 0) scale(1);
   }
   33% {
-    background:
-      radial-gradient(circle at 70% 60%, rgba(255, 0, 110, 0.18) 0%, transparent 50%),
-      radial-gradient(circle at 30% 40%, rgba(0, 245, 255, 0.18) 0%, transparent 50%),
-      var(--bg-base);
+    transform: translate(20vw, 15vh) scale(1.1);
   }
   66% {
-    background:
-      radial-gradient(circle at 40% 30%, rgba(255, 0, 110, 0.12) 0%, transparent 50%),
-      radial-gradient(circle at 60% 70%, rgba(0, 245, 255, 0.12) 0%, transparent 50%),
-      var(--bg-base);
+    transform: translate(-10vw, 20vh) scale(0.9);
+  }
+}
+
+@keyframes orbFloat2 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(-15vw, -20vh) scale(1.15);
+  }
+  66% {
+    transform: translate(10vw, -10vh) scale(0.95);
+  }
+}
+
+@keyframes orbFloat3 {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.2) rotate(180deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animated-bg {
-    animation: none;
+  .gradient-orb {
+    animation: none !important;
   }
 
   * {
@@ -160,14 +201,14 @@ body {
 }
 
 /* ==========================================
-   HEADLINE & SUBLINE
+   HEADLINE & SUBLINE (KINETIC TEXT)
    ========================================== */
 .headline {
-  font-family: var(--font-heading);
+  font-family: 'Inter', sans-serif;
   font-size: clamp(2rem, 8vw, 5.5rem);
-  font-weight: 700;
+  font-weight: 900;
   line-height: 1.1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -175,21 +216,13 @@ body {
   margin-bottom: var(--space-xs);
 }
 
-.headline-line {
-  display: block;
+.headline-word {
+  display: inline-block;
   opacity: 0;
-  animation: lineSlideIn 0.6s ease-out forwards;
+  animation: wordSlideIn 0.5s ease-out forwards;
 }
 
-.headline-line:nth-child(1) {
-  animation-delay: 0.1s;
-}
-
-.headline-line:nth-child(2) {
-  animation-delay: 0.3s;
-}
-
-@keyframes lineSlideIn {
+@keyframes wordSlideIn {
   from {
     opacity: 0;
     transform: translateY(20px);
@@ -220,11 +253,11 @@ body {
 }
 
 /* ==========================================
-   TRACKS GRID
+   TRACKS GRID (EXPLICIT COLUMNS)
    ========================================== */
 .tracks-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: 1fr;
   gap: var(--space-md);
   width: 100%;
   max-width: 900px;
@@ -243,13 +276,14 @@ body {
   }
 }
 
-/* Responsive grid columns */
-@media (min-width: 768px) {
+/* Tablet: 2 columns */
+@media (min-width: 640px) {
   .tracks-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
+/* Desktop: 3 columns */
 @media (min-width: 1024px) {
   .tracks-grid {
     grid-template-columns: repeat(3, 1fr);
@@ -320,7 +354,7 @@ body {
 
 /* Track number */
 .track-num {
-  font-family: var(--font-heading);
+  font-family: 'Inter', sans-serif;
   font-size: clamp(0.875rem, 2vw, 1rem);
   font-weight: 600;
   color: var(--text-tertiary);
@@ -375,10 +409,12 @@ body {
 /* ==========================================
    MOBILE OPTIMIZATIONS
    ========================================== */
-@media (max-width: 767px) {
+@media (max-width: 639px) {
   .hero-container {
     padding: var(--space-sm);
     gap: var(--space-md);
+    min-height: auto;
+    padding-top: var(--space-xl);
   }
 
   .brand-header {
@@ -399,6 +435,10 @@ body {
   .track-tile {
     min-height: 100px;
   }
+
+  .headline {
+    font-size: clamp(1.75rem, 10vw, 2.5rem);
+  }
 }
 
 /* ==========================================
@@ -406,7 +446,25 @@ body {
    ========================================== */
 @media (prefers-color-scheme: light) {
   /* Keep dark theme as primary for band aesthetic */
-  /* Could add light theme variables here if needed */
+  /* This design is intentionally dark-first */
+}
+
+/* ==========================================
+   HIGH CONTRAST MODE
+   ========================================== */
+@media (prefers-contrast: high) {
+  .track-tile {
+    border-width: 2px;
+  }
+
+  *:focus-visible {
+    outline-width: 3px;
+  }
+
+  .headline {
+    -webkit-text-fill-color: var(--text-primary);
+    background: none;
+  }
 }
 
 /* ==========================================
@@ -426,17 +484,30 @@ body {
     border: 1px solid #ccc;
     page-break-inside: avoid;
   }
+
+  .headline {
+    -webkit-text-fill-color: black;
+    background: none;
+    color: black;
+  }
 }
 
 /* ==========================================
-   HIGH CONTRAST MODE
+   ACCESSIBILITY - SCREEN READER ONLY
    ========================================== */
-@media (prefers-contrast: high) {
-  .track-tile {
-    border-width: 2px;
-  }
+.sr-only {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
 
-  *:focus-visible {
-    outline-width: 3px;
-  }
+/* ==========================================
+   REDUCED MOTION CLASS (JS FALLBACK)
+   ========================================== */
+.reduced-motion * {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
 }

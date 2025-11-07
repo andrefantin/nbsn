@@ -68,6 +68,7 @@ function renderTrackTile(track) {
   tile.className = 'track-tile';
   tile.href = track.url;
   tile.setAttribute('rel', 'noopener noreferrer');
+  tile.setAttribute('role', 'listitem');
   tile.setAttribute('aria-label', `Play Track ${formatTrackNum(track.num)}, ${track.title}`);
   tile.dataset.trackNum = track.num;
 
